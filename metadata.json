@@ -1,0 +1,6 @@
+{
+  "name": "Helios Orrery",
+  "description": "An interactive 3D solar system and exoplanet orbital orrery built with Three.js, featuring Keplerian mechanics, adjustable time-scale playback, smooth planet focus camera transitions, and live orbital telemetry cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

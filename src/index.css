@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #05070c;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom hairline scrollbars for horizontal focus strip on narrow viewports */
+.orrery-scroll::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+.orrery-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.orrery-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+.orrery-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 167, 74, 0.55);
+}
+
+/* Precision range slider matching the brass/obsidian observatory palette */
+input[type="range"].orrery-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].orrery-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.24);
+}
+
+input[type="range"].orrery-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 9999px;
+  background: #e2b562;
+  border: 2px solid #0a0e16;
+  box-shadow: 0 0 0 1px rgba(226, 181, 98, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].orrery-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"].orrery-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.24);
+}
+
+input[type="range"].orrery-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #e2b562;
+  border: 2px solid #0a0e16;
+  box-shadow: 0 0 0 1px rgba(226, 181, 98, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orrery-transition {
+    transition-duration: 0.01ms !important;
+  }
+}
